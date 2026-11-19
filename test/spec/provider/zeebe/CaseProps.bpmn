@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.40.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.11.0">
+  <bpmn:process id="Process_1" isExecutable="true">
+    <bpmn:extensionElements>
+      <zeebe:case title="loanTitle" caseForm="loan-case-details" />
+    </bpmn:extensionElements>
+    <bpmn:task id="Task_1" />
+    <bpmn:subProcess id="Stage_1" name="Documents checked">
+      <bpmn:extensionElements>
+        <zeebe:stage />
+      </bpmn:extensionElements>
+      <bpmn:subProcess id="NestedSubProcess_1" />
+      <bpmn:subProcess id="NestedStage_1">
+        <bpmn:extensionElements>
+          <zeebe:stage />
+        </bpmn:extensionElements>
+      </bpmn:subProcess>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="SubProcess_1" />
+    <bpmn:adHocSubProcess id="AdHocSubProcess_1" />
+    <bpmn:subProcess id="InterruptingEventSubProcess_1" triggeredByEvent="true">
+      <bpmn:startEvent id="InterruptingStartEvent_1">
+        <bpmn:messageEventDefinition id="MessageEventDefinition_1" />
+      </bpmn:startEvent>
+    </bpmn:subProcess>
+    <bpmn:subProcess id="NonInterruptingEventSubProcess_1" triggeredByEvent="true">
+      <bpmn:startEvent id="NonInterruptingStartEvent_1" isInterrupting="false">
+        <bpmn:messageEventDefinition id="MessageEventDefinition_2" />
+      </bpmn:startEvent>
+    </bpmn:subProcess>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1">
+      <bpmndi:BPMNShape id="Task_1_di" bpmnElement="Task_1">
+        <dc:Bounds x="160" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Stage_1_di" bpmnElement="Stage_1" isExpanded="true">
+        <dc:Bounds x="300" y="40" width="500" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NestedSubProcess_1_di" bpmnElement="NestedSubProcess_1" isExpanded="true">
+        <dc:Bounds x="330" y="80" width="200" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NestedStage_1_di" bpmnElement="NestedStage_1" isExpanded="true">
+        <dc:Bounds x="560" y="80" width="200" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_1_di" bpmnElement="SubProcess_1" isExpanded="true">
+        <dc:Bounds x="160" y="300" width="200" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AdHocSubProcess_1_di" bpmnElement="AdHocSubProcess_1" isExpanded="true">
+        <dc:Bounds x="400" y="300" width="200" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="InterruptingEventSubProcess_1_di" bpmnElement="InterruptingEventSubProcess_1" isExpanded="true">
+        <dc:Bounds x="160" y="460" width="200" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="InterruptingStartEvent_1_di" bpmnElement="InterruptingStartEvent_1">
+        <dc:Bounds x="192" y="502" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NonInterruptingEventSubProcess_1_di" bpmnElement="NonInterruptingEventSubProcess_1" isExpanded="true">
+        <dc:Bounds x="400" y="460" width="200" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NonInterruptingStartEvent_1_di" bpmnElement="NonInterruptingStartEvent_1">
+        <dc:Bounds x="432" y="502" width="36" height="36" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -10,6 +10,7 @@ import {
   BusinessIdProps,
   BusinessRuleImplementationProps,
   CalledDecisionProps,
+  CaseProps,
   ConditionProps,
   EventConditionProps,
   ErrorProps,
@@ -29,6 +30,7 @@ import {
   ScriptImplementationProps,
   ScriptProps,
   SignalProps,
+  StageProps,
   TargetProps,
   TaskDefinitionProps,
   TaskListenersProps,
@@ -55,6 +57,7 @@ import { getZeebeEntryId } from './utils/EntryIdUtil';
 const LOW_PRIORITY = 500;
 
 const ZEEBE_GROUPS = [
+  CaseGroup,
   BusinessRuleImplementationGroup,
   CalledDecisionGroup,
   ScriptImplementationGroup,
@@ -135,6 +138,21 @@ export default class ZeebePropertiesProvider {
 
 ZeebePropertiesProvider.$inject = [ 'propertiesPanel', 'injector' ];
 
+
+function CaseGroup(element, injector) {
+  const translate = injector.get('translate');
+  const group = {
+    id: 'case',
+    label: translate('Case'),
+    entries: [
+      ...CaseProps({ element }),
+      ...StageProps({ element })
+    ],
+    component: Group
+  };
+
+  return group.entries.length ? group : null;
+}
 
 function AdHocSubProcessImplementationGroup(element, injector) {
   const translate = injector.get('translate');

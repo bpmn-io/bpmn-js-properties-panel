@@ -84,6 +84,10 @@ const SINGLETON_ENTRY_SCHEMES = {
   'zeebe:VersionTag': {
     value: 'versionTag'
   },
+  'zeebe:Case': {
+    title: 'caseTitle',
+    caseForm: 'caseForm'
+  },
   'zeebe:AdHoc': {
     activeElementsCollection: 'activeElements-activeElementsCollection',
     outputCollection: 'adHocOutputCollection',
@@ -170,7 +174,9 @@ export const SELECTOR_ENTRY_IDS = {
   adHocImplementation: 'adHocImplementation',
   businessRuleImplementation: 'businessRuleImplementation',
   scriptImplementation: 'scriptImplementation',
-  userTaskImplementation: 'userTaskImplementation'
+  userTaskImplementation: 'userTaskImplementation',
+  isCase: 'isCase',
+  isStage: 'isStage'
 };
 
 /**

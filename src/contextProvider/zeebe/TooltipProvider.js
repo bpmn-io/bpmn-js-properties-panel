@@ -14,6 +14,52 @@ import { isZeebeUserTask } from '../../provider/zeebe/utils/FormUtil';
 
 const TooltipProvider = {
 
+  'group-case': (element) => {
+    const translate = useService('translate');
+
+    if (is(element, 'bpmn:SubProcess')) {
+      return (
+        <div>
+          <p>
+            { translate('A stage is one step of the case. The name of the sub-process is the name of the stage, and the sequence flows define the order of the stages.') }
+          </p>
+          <p>
+            { translate('An interrupting event sub-process is an alternative stage: it replaces the stages that did not start.') }
+          </p>
+        </div>
+      );
+    }
+
+    return (
+      <div>
+        <p>
+          { translate('A case groups the work of case workers into stages. Mark the sub-processes directly in this process as stages.') }
+        </p>
+      </div>
+    );
+  },
+  'caseTitle': () => {
+    const translate = useService('translate');
+
+    return (
+      <div>
+        <p>
+          { translate('Name of the process variable that holds the title of the case.') }
+        </p>
+      </div>
+    );
+  },
+  'caseForm': () => {
+    const translate = useService('translate');
+
+    return (
+      <div>
+        <p>
+          { translate('ID of the form that shows the details of the case. The latest deployed version of the form is used.') }
+        </p>
+      </div>
+    );
+  },
   'group-assignmentDefinition': (element) => {
     const translate = useService('translate');
 
