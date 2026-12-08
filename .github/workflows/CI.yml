@@ -16,9 +16,9 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
     - name: Use Node.js
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
       with:
         node-version: 24
         cache: 'npm'
@@ -28,7 +28,7 @@ jobs:
       if: ${{ matrix.integration-deps != '' }}
       run: npm install ${{ matrix.integration-deps }}
     - name: Project setup
-      uses: bpmn-io/actions/setup@latest
+      uses: bpmn-io/actions/setup@eb6bc0e297d80fa1c7c7404315175df600e43672 # latest
     - name: Build
       if: ${{ matrix.integration-deps != '' }}
       run: npm run all
@@ -39,7 +39,7 @@ jobs:
       run: npm run all
     - name: Upload coverage
       if: ${{ matrix.integration-deps == '' }}
-      uses: codecov/codecov-action@v7
+      uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
       with:
         fail_ci_if_error: true
       env:
