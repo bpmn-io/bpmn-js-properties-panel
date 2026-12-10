@@ -28,7 +28,7 @@ jobs:
       if: ${{ matrix.integration-deps != '' }}
       run: npm install ${{ matrix.integration-deps }}
     - name: Project setup
-      uses: bpmn-io/actions/setup@eb6bc0e297d80fa1c7c7404315175df600e43672 # latest
+      uses: bpmn-io/actions/setup@e0bdf041a43452c080ceb29d7407e672a4541087 # latest
     - name: Build
       if: ${{ matrix.integration-deps != '' }}
       run: npm run all
