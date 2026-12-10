@@ -103,7 +103,7 @@
     "rollup-plugin-react-svg": "^3.0.3",
     "sinon": "^22.1.0",
     "sinon-chai": "^4.0.0",
-    "webpack": "^5.111.0",
+    "webpack": "^5.113.0",
     "zeebe-bpmn-moddle": "^2.0.1"
   },
   "peerDependencies": {
