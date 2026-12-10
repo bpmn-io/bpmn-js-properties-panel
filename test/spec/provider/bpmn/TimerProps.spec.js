@@ -292,6 +292,7 @@ describe('provider/bpmn - TimerProps', function() {
 
           expect(Object.keys(timerEventDefiniton.$attrs)).to.be.empty;
         }));
+
       });
 
 

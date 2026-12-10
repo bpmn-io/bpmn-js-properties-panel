@@ -57,6 +57,7 @@ describe('provider/camunda-platform - UserAssignmentProps', function() {
     debounceInput: false
   }));
 
+
   describe('bpmn:UserTask#camunda:assignee', function() {
 
     it('should NOT display', inject(async function(elementRegistry, selection) {

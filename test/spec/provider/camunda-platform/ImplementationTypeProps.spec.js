@@ -179,6 +179,7 @@ describe('provider/camunda-platform - ImplementationTypeProps', function() {
             expect(select.value).to.eql(originalValue);
           })
         );
+
       });
 
 
@@ -869,6 +870,7 @@ describe('provider/camunda-platform - ImplementationTypeProps', function() {
             expect(select.value).to.eql(originalValue);
           })
         );
+
       });
 
 

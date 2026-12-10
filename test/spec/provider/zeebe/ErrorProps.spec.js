@@ -237,4 +237,5 @@ describe('provider/zeebe - ErrorProps', function() {
     }));
 
   });
+
 });

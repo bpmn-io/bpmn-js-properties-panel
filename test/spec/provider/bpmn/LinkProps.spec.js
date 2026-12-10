@@ -48,6 +48,7 @@ describe('provider/bpmn - LinkProps', function() {
     debounceInput: false
   }));
 
+
   describe('bpmn:IntermediateCatchEvent#linkEventDefinition.name', function() {
 
     it('should NOT display', inject(async function(elementRegistry, selection) {

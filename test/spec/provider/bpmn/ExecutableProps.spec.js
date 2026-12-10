@@ -42,12 +42,14 @@ describe('provider/bpmn - ExecutableProps', function() {
     container = TestContainer.get(this);
   });
 
+
   describe('bpmn:Process#isExecutable', function() {
 
     beforeEach(bootstrapPropertiesPanel(executableDiagramXML, {
       modules: testModules,
       debounceInput: false
     }));
+
 
     it('should NOT be displayed for start event',
       inject(async function(elementRegistry, selection) {
@@ -125,6 +127,7 @@ describe('provider/bpmn - ExecutableProps', function() {
         expect(executableInput.checked).to.eql(originalValue);
       })
     );
+
   });
 
 
@@ -134,6 +137,7 @@ describe('provider/bpmn - ExecutableProps', function() {
       modules: testModules,
       debounceInput: false
     }));
+
 
     it('should NOT be displayed for empty participant',
       inject(async function(elementRegistry, selection) {

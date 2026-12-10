@@ -433,6 +433,7 @@ describe('provider/zeebe - ExecutionListenerProps', function() {
       // then
       expect(input).to.have.property('value', 'end');
     }));
+
   });
 
 
@@ -480,6 +481,7 @@ describe('provider/zeebe - ExecutionListenerProps', function() {
       // then
       expect(input).to.have.property('value', 'sysout');
     }));
+
   });
 
 
@@ -527,6 +529,7 @@ describe('provider/zeebe - ExecutionListenerProps', function() {
       // then
       expect(input).to.have.property('value', '3');
     }));
+
   });
 
 
@@ -780,6 +783,7 @@ describe('provider/zeebe - ExecutionListenerProps', function() {
         expect(getListenerHeaders(element, 0)).to.have.length(originalHeaders.length);
       })
     );
+
   });
 
 
@@ -831,6 +835,7 @@ describe('provider/zeebe - ExecutionListenerProps', function() {
       })
     );
 
+
     it('should write eventType="beforeAll" when user selects Before all',
       inject(async function(elementRegistry, selection) {
 
@@ -859,6 +864,7 @@ describe('provider/zeebe - ExecutionListenerProps', function() {
         expect(listeners[0]).to.have.property('eventType', 'beforeAll');
       })
     );
+
 
     it('should write plain start/end event types to XML on MI task ("Before each"/"After each" labels are UI-only)',
       inject(async function(elementRegistry, selection) {
@@ -914,7 +920,6 @@ describe('provider/zeebe - ExecutionListenerProps', function() {
     );
 
   });
-
 
 });
 

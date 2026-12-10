@@ -189,6 +189,7 @@ describe('<ImplementationTypeUtils', function() {
         // then
         expect(type).to.eql('expression');
       });
+
     });
 
 
@@ -249,6 +250,7 @@ describe('<ImplementationTypeUtils', function() {
         // then
         expect(type).to.eql('expression');
       });
+
     });
 
   });

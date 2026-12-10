@@ -58,6 +58,7 @@ describe('provider/camunda-platform - ErrorProps', function() {
     debounceInput: false
   }));
 
+
   describe('bpmn:StartEvent#errorRef.camunda:errorMessage', function() {
 
     it('should NOT display', inject(async function(elementRegistry, selection) {

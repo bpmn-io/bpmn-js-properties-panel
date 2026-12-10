@@ -201,7 +201,9 @@ describe('provider/bpmn - AdHocCompletion', function() {
           expect(getCompletionConditionValue(subprocess)).to.equal(originalValue);
         })
       );
+
     });
+
 
     describe('#cancelRemainingInstances', function() {
 
@@ -285,8 +287,11 @@ describe('provider/bpmn - AdHocCompletion', function() {
           expect(getCancelRemainingInstancesValue(subprocess)).to.equal(originalValue);
         })
       );
+
     });
+
   });
+
 });
 
 // DOM helpers ////////////////////////////

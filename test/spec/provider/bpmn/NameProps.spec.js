@@ -48,6 +48,7 @@ describe('provider/bpmn - NameProps', function() {
     debounceInput: false
   }));
 
+
   describe('bpmn:DataAssociation#name', function() {
 
     it('should not display', inject(async function(elementRegistry, selection) {

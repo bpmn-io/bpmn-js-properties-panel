@@ -46,6 +46,7 @@ describe('<BpmnPropertiesProvider>', function() {
     debounceInput: false
   }));
 
+
   it('should show general group', inject(async function(elementRegistry, selection) {
 
     // given

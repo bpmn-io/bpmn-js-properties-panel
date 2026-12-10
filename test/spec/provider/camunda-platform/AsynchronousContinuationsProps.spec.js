@@ -374,7 +374,6 @@ describe('provider/camunda-platform - AsynchronousContinuationsProps', function(
     }));
 
 
-
     it('should display true when undefined', inject(async function(elementRegistry, selection) {
 
       // given

@@ -51,6 +51,7 @@ describe('provider/bpmn - CompensationProps', function() {
     debounceInput: false
   }));
 
+
   describe('#waitForCompletion', function() {
 
     it('should NOT display', inject(async function(elementRegistry, selection) {
@@ -336,6 +337,7 @@ describe('provider/bpmn - CompensationProps', function() {
         expect(select.value).to.eql(originalValue);
       })
     );
+
   });
 
 });

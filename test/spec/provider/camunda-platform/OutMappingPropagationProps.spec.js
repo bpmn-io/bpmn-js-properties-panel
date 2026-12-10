@@ -69,6 +69,7 @@ describe('provider/camunda-platform - OutMappingPropagationProps', function() {
     debounceInput: false
   }));
 
+
   describe('#outMapping-propagation', function() {
 
     it('should NOT display', inject(async function(elementRegistry, selection) {

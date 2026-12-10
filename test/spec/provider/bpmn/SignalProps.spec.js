@@ -278,6 +278,7 @@ describe('provider/bpmn - SignalProps', function() {
 
   });
 
+
   describe('#signalRef.name', function() {
 
     it('should NOT be displayed for normal elements',

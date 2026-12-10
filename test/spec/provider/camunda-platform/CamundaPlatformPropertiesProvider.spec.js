@@ -64,6 +64,7 @@ describe('<CamundaPlatformPropertiesProvider>', function() {
         selection.select(task);
       });
     }));
+
   });
 
 
@@ -1451,9 +1452,11 @@ describe('<CamundaPlatformPropertiesProvider>', function() {
           expectOpen('CamundaPlatform__Form', false);
         })
       );
+
     });
 
   });
+
 });
 
 

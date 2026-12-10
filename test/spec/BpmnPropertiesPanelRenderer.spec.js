@@ -967,6 +967,7 @@ describe('<BpmnPropertiesPanelRenderer>', function() {
       expect(getHeaderName(propertiesContainer)).to.eql('start');
     });
 
+
     describe('input', function() {
 
       let modeler;
@@ -1047,6 +1048,7 @@ describe('<BpmnPropertiesPanelRenderer>', function() {
           expect(input2.value).to.eql(originalValueOfAnotherServiceTask);
           expect(getTaskDefinition(anotherServiceTask).get('type')).to.eql(originalValueOfAnotherServiceTask);
         });
+
       });
 
 
@@ -1107,6 +1109,7 @@ describe('<BpmnPropertiesPanelRenderer>', function() {
           expect(input2.value).to.eql(originalValueOfAnotherServiceTask);
           expect(getName(anotherServiceTask)).to.eql(originalValueOfAnotherServiceTask);
         });
+
       });
 
 
@@ -1167,7 +1170,9 @@ describe('<BpmnPropertiesPanelRenderer>', function() {
           expect(input2.value).to.eql(originalValueOfAnotherLinkEvent);
           expect(getLinkName(anotherLinkName)).to.eql(originalValueOfAnotherLinkEvent);
         });
+
       });
+
     });
 
 
@@ -1985,6 +1990,7 @@ describe('<BpmnPropertiesPanelRenderer>', function() {
         // then
         expect(feelPopup.isOpen()).to.be.false;
       });
+
     });
 
   });

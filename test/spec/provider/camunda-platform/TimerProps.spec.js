@@ -301,6 +301,7 @@ describe('provider/camunda-platform - TimerProps', function() {
 
           expect(Object.keys(timerEventDefiniton.$attrs)).to.be.empty;
         }));
+
       });
 
 

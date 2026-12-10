@@ -315,6 +315,7 @@ describe('provider/zeebe - OutputProps', function() {
       // then
       expect(outputGroup).to.not.exist;
     }));
+
   });
 
 
@@ -366,7 +367,9 @@ describe('provider/zeebe - OutputProps', function() {
         expect(outputGroup).to.not.exist;
       })
     );
+
   });
+
 });
 
 

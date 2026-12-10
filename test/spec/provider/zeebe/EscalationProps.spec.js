@@ -237,4 +237,5 @@ describe('provider/zeebe - EscalationProps', function() {
     }));
 
   });
+
 });

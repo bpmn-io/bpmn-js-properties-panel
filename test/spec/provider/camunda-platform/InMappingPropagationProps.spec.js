@@ -69,6 +69,7 @@ describe('provider/camunda-platform - InMappingPropagationProps', function() {
     debounceInput: false
   }));
 
+
   describe('#inMapping-propagation', function() {
 
     it('should NOT display', inject(async function(elementRegistry, selection) {
