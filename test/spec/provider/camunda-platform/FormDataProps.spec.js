@@ -102,7 +102,6 @@ describe('provider/camunda-platform - FormDataProps', function() {
     }));
 
 
-
     it('should display', inject(async function(elementRegistry, selection) {
 
       // given

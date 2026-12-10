@@ -46,6 +46,7 @@ describe('provider/zeebe - AdHocSubProcessImplementationProps', function() {
     debounceInput: false
   }));
 
+
   it('should display implementation dropdown for ad-hoc subprocess', inject(async function(elementRegistry, selection) {
 
     // given
@@ -171,6 +172,7 @@ describe('provider/zeebe - AdHocSubProcessImplementationProps', function() {
     // then
     expect(implementationGroup).not.to.exist;
   }));
+
 });
 
 // helpers ///////////////////////////

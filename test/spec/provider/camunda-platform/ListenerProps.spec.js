@@ -246,6 +246,7 @@ describe('provider/camunda-platform - ListenerProps', function() {
       })
     );
 
+
     describe('camunda:ExecutionListener#class', function() {
 
       it('should NOT display', inject(async function(elementRegistry, selection) {
@@ -545,6 +546,7 @@ describe('provider/camunda-platform - ListenerProps', function() {
         const newFields = getFields(listener);
         expect(newFields).to.have.length(originalFields.length - 1);
       }));
+
     });
 
   });
@@ -822,7 +824,6 @@ describe('provider/camunda-platform - ListenerProps', function() {
         expect(getFirstListener(element).get('eventDefinitions')).to.have.length(0);
       }));
 
-
     });
 
 
@@ -910,9 +911,7 @@ describe('provider/camunda-platform - ListenerProps', function() {
 
     });
 
-
   });
-
 
 });
 

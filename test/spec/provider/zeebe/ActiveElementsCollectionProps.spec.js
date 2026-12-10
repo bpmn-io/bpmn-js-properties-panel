@@ -155,6 +155,7 @@ describe('provider/zeebe - ActiveElementsCollection', function() {
         expect(extensionElements).to.have.length(1);
         expect(extensionElements[0].get('activeElementsCollection')).to.eql(initialValue);
       }));
+
     });
 
   });

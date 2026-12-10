@@ -264,6 +264,7 @@ describe('provider/zeebe - JobPriorityDefinitionProps', function() {
 
   });
 
+
   describe('integration', function() {
 
     it('should remove job priority definition when priority is erased', inject(async function(elementRegistry, selection) {

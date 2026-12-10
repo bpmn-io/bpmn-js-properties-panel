@@ -260,6 +260,7 @@ describe('provider/zeebe - AdHocCompletion', function() {
           expect(getCompletionConditionValue(subprocess)).to.equal(originalValue);
         })
       );
+
     });
 
 
@@ -345,8 +346,11 @@ describe('provider/zeebe - AdHocCompletion', function() {
           expect(getCancelRemainingInstancesValue(subprocess)).to.equal(originalValue);
         })
       );
+
     });
+
   });
+
 });
 
 // DOM helpers ////////////////////////////

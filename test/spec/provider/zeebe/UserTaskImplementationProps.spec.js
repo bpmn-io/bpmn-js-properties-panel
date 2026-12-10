@@ -229,6 +229,7 @@ describe('provider/zeebe - UserTaskImplementationProps', function() {
       // then
       expect(implementation.value).to.eql('zeebeUserTask');
     }));
+
   });
 
 });

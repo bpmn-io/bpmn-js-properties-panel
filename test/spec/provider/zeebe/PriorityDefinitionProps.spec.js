@@ -261,6 +261,7 @@ describe('provider/zeebe - PriorityDefinitionProps', function() {
 
   });
 
+
   describe('integration', function() {
 
     describe('removing priority definition when empty', function() {

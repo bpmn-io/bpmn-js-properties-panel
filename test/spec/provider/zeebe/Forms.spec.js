@@ -729,6 +729,7 @@ describe('provider/zeebe - Forms', function() {
 
       expectFormKey(userTask, initialFormKey);
     }));
+
   });
 
 
@@ -828,6 +829,7 @@ describe('provider/zeebe - Forms', function() {
 
       expectExternalReference(userTask, initialFormKey);
     }));
+
   });
 
 });

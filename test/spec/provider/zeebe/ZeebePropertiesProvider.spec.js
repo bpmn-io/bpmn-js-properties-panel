@@ -199,6 +199,7 @@ describe('<ZeebePropertiesProvider>', function() {
       expect(headerGroup).to.not.exist;
     }));
 
+
     it('should show header group', inject(async function(elementRegistry, selection) {
 
       // given
@@ -843,6 +844,7 @@ describe('<ZeebePropertiesProvider>', function() {
       // then
       expect(linkGroup).to.exist;
     }));
+
 
     it('should overwrite timer event group', inject(async function(elementRegistry, selection) {
 

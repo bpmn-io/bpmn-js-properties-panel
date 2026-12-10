@@ -338,6 +338,7 @@ describe('provider/zeebe - TaskListenerProps', function() {
       // then
       expect(input).to.have.property('value', 'assigning');
     }));
+
   });
 
 
@@ -385,6 +386,7 @@ describe('provider/zeebe - TaskListenerProps', function() {
       // then
       expect(input).to.have.property('value', 'assign_listener');
     }));
+
   });
 
 
@@ -432,7 +434,9 @@ describe('provider/zeebe - TaskListenerProps', function() {
       // then
       expect(input).to.have.property('value', '2');
     }));
+
   });
+
 });
 
 

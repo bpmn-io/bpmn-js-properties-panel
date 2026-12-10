@@ -52,7 +52,6 @@ describe('provider/camunda-platform - ProcessProps', function() {
 
   describe('bpmn:Participant#processRef.name', function() {
 
-
     it('should display only one', inject(async function(elementRegistry, selection) {
 
       // given
@@ -68,6 +67,7 @@ describe('provider/camunda-platform - ProcessProps', function() {
       // then
       expect(processNameInputs).to.have.lengthOf(1);
     }));
+
   });
 
 

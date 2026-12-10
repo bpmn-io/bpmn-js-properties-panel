@@ -173,6 +173,7 @@ describe('provider/zeebe - OutputPropagationProps', function() {
 
         expect(input.checked).to.be.false;
       }));
+
     });
 
 

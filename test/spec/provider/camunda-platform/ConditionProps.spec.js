@@ -232,6 +232,7 @@ describe('provider/camunda-platform - ConditionProps', function() {
         expect(getConditionExpression(conditionalEvent)).not.to.exist;
       })
     );
+
   });
 
 
@@ -320,6 +321,7 @@ describe('provider/camunda-platform - ConditionProps', function() {
         expect(conditionExpressionInput.value).to.eql(originalValue);
       })
     );
+
   });
 
 
@@ -408,6 +410,7 @@ describe('provider/camunda-platform - ConditionProps', function() {
         expect(conditionExpressionInput.value).to.eql(originalValue);
       })
     );
+
   });
 
 
@@ -513,6 +516,7 @@ describe('provider/camunda-platform - ConditionProps', function() {
         expect(conditionVariableNameInput.value).to.eql(originalValue);
       })
     );
+
   });
 
 
@@ -605,6 +609,7 @@ describe('provider/camunda-platform - ConditionProps', function() {
         expect(conditionVariableEventsInput.value).to.eql(originalValue);
       })
     );
+
   });
 
 
@@ -725,6 +730,7 @@ describe('provider/camunda-platform - ConditionProps', function() {
         }
       })
     );
+
   });
 
 
@@ -970,6 +976,7 @@ describe('provider/camunda-platform - ConditionProps', function() {
         }
       })
     );
+
   });
 
 
@@ -1093,7 +1100,9 @@ describe('provider/camunda-platform - ConditionProps', function() {
         }
       })
     );
+
   });
+
 });
 
 

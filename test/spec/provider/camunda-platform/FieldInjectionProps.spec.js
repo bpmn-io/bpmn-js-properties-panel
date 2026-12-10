@@ -66,6 +66,7 @@ describe('provider/camunda-platform - FieldInjectionProps', function() {
     debounceInput: false
   }));
 
+
   describe('within ExecutionListener', function() {
 
     it('should update field value', inject(async function(elementRegistry, selection) {

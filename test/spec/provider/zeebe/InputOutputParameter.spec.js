@@ -354,6 +354,7 @@ describe('provider/zeebe - InputOutputParameter', function() {
           expect(getInput(serviceTask, 0)).to.have.property('source', '=newValue');
         })
       );
+
     });
 
   });

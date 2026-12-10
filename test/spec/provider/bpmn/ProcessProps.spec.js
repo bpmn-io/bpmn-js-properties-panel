@@ -125,6 +125,7 @@ describe('provider/bpmn - ProcessProps', function() {
         expect(processNameInput.value).to.eql(originalValue);
       })
     );
+
   });
 
 

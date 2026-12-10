@@ -183,6 +183,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
         expect(input.value).to.eql('cmmn');
       })
     );
+
   });
 
 
@@ -328,6 +329,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'BPMN', 'calledElement', 'calledElement'
     ));
+
   });
 
 
@@ -349,6 +351,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'BPMN', 'calledElementBinding', 'camunda:calledElementBinding', 'deployment'
     ));
+
   });
 
 
@@ -370,6 +373,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'BPMN_Version', 'calledElementVersion', 'camunda:calledElementVersion'
     ));
+
   });
 
 
@@ -391,6 +395,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'BPMN_VersionTag', 'calledElementVersionTag', 'camunda:calledElementVersionTag'
     ));
+
   });
 
 
@@ -412,6 +417,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'BPMN', 'calledElementTenantId', 'camunda:calledElementTenantId', 'deployment'
     ));
+
   });
 
 
@@ -433,6 +439,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'CMMN', 'calledElementCaseRef', 'camunda:caseRef'
     ));
+
   });
 
 
@@ -454,6 +461,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'CMMN', 'calledElementCaseBinding', 'camunda:caseBinding', 'deployment'
     ));
+
   });
 
 
@@ -475,6 +483,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'CMMN_Version', 'calledElementCaseVersion', 'camunda:caseVersion'
     ));
+
   });
 
 
@@ -496,6 +505,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'CMMN', 'calledElementCaseTenantId', 'camunda:caseTenantId'
     ));
+
   });
 
 
@@ -611,6 +621,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
         expect(input.value).to.eql('none');
       })
     );
+
   });
 
 
@@ -636,6 +647,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'BPMN_DelegateVariableMappingClass', input, property
     ));
+
   });
 
 
@@ -661,6 +673,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
     it('should update on external change', shouldUpdateOnExternalChange(
       'BPMN_DelegateVariableMappingDelegateExpression', input, property
     ));
+
   });
 
 
@@ -746,6 +759,7 @@ describe('provider/camunda-platform - CallActivityProps', function() {
       expect(input.value).to.eql(originalValue);
     });
   }
+
 });
 
 

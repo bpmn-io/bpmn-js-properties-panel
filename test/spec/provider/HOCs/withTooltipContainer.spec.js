@@ -41,6 +41,7 @@ describe('HOCs - withTooltipContainer.js', function() {
 
   beforeEach(bootstrap(xml));
 
+
   it('should supply tooltipContainer to Component', inject(function(injector, config) {
 
     // given

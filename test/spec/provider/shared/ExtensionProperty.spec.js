@@ -82,6 +82,7 @@ describe('provider/shared - ExtensionProperty', function() {
       })
     );
 
+
     it('should display', inject(async function(elementRegistry, selection) {
 
       // given
@@ -166,6 +167,7 @@ describe('provider/shared - ExtensionProperty', function() {
         expect(valueInput).to.not.exist;
       })
     );
+
 
     it('should display', inject(async function(elementRegistry, selection) {
 

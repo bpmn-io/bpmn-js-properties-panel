@@ -222,6 +222,7 @@ describe('HOCs - withVariableContext.js', function() {
 
     beforeEach(bootstrap(xml));
 
+
     it('should supply Variables to Component', inject(async function(elementRegistry, injector) {
 
       // given
@@ -351,7 +352,6 @@ describe('HOCs - withVariableContext.js', function() {
         );
       });
     }));
-
 
   });
 

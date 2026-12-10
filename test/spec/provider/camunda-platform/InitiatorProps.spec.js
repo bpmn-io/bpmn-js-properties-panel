@@ -57,6 +57,7 @@ describe('provider/camunda-platform - InitiatorProps', function() {
     debounceInput: false
   }));
 
+
   describe('camunda:Initiator#camunda:initiator', function() {
 
     it('should NOT display', inject(async function(elementRegistry, selection) {

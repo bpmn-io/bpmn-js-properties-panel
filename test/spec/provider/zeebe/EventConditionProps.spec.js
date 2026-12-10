@@ -148,6 +148,7 @@ describe('provider/zeebe - EventConditionProps', function() {
         expect(conditionValue).to.eql(originalValue);
       })
     );
+
   });
 
 
@@ -341,6 +342,7 @@ describe('provider/zeebe - EventConditionProps', function() {
         expect(conditionalFilter.$parent).to.equal(extensionElements);
         expect(conditionalFilter.get('variableEvents')).to.eql('create');
       }
+
     });
 
 
@@ -417,6 +419,7 @@ describe('provider/zeebe - EventConditionProps', function() {
         expect(conditionalFilter.$parent).to.equal(extensionElements);
         expect(conditionalFilter.get('variableEvents')).to.eql('create');
       }
+
     });
 
   });
