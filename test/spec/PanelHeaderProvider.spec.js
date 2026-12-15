@@ -247,6 +247,85 @@ describe('<PanelHeaderProvider>', function() {
       expect(templateIconNode.src).to.eql(element.businessObject.get('zeebe:modelerTemplateIcon'));
     });
 
+
+    describe('participant', function() {
+
+      const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='100' width='100'%3E%3C/svg%3E";
+
+      function createParticipant(participantAttrs, processAttrs) {
+        const element = createElement('bpmn:Participant', participantAttrs);
+
+        element.businessObject.processRef = moddle.create('bpmn:Process', processAttrs);
+
+        return element;
+      }
+
+      function getTemplateIconNode(element) {
+        const result = createHeader({ container, element });
+
+        return domQuery('.bio-properties-panel-header-template-icon', result.container);
+      }
+
+
+      it('should get template icon of referenced process', function() {
+
+        // given
+        const element = createParticipant({}, { 'zeebe:modelerTemplateIcon': icon });
+
+        // when
+        const templateIconNode = getTemplateIconNode(element);
+
+        // then
+        expect(templateIconNode).to.exist;
+        expect(templateIconNode.src).to.eql(icon);
+      });
+
+
+      it('should prefer own template icon', function() {
+
+        // given
+        const ownIcon = 'https://camunda.com/wp-content/uploads/2020/05/logo-camunda-black.svg';
+
+        const element = createParticipant(
+          { 'zeebe:modelerTemplateIcon': ownIcon },
+          { 'zeebe:modelerTemplateIcon': icon }
+        );
+
+        // when
+        const templateIconNode = getTemplateIconNode(element);
+
+        // then
+        expect(templateIconNode.src).to.eql(ownIcon);
+      });
+
+
+      it('should not get icon - no template', function() {
+
+        // given
+        const element = createParticipant();
+
+        // when
+        const templateIconNode = getTemplateIconNode(element);
+
+        // then
+        expect(templateIconNode).not.to.exist;
+      });
+
+
+      it('should not get icon - no referenced process', function() {
+
+        // given
+        const element = createElement('bpmn:Participant');
+
+        // when
+        const templateIconNode = getTemplateIconNode(element);
+
+        // then
+        expect(templateIconNode).not.to.exist;
+      });
+
+    });
+
   });
 
 
