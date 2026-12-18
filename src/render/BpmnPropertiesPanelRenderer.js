@@ -42,7 +42,8 @@ export default class BpmnPropertiesPanelRenderer {
       tooltip: tooltipConfig,
       feelPopupContainer,
       getFeelPopupLinks,
-      feelLanguageContext
+      feelLanguageContext,
+      headerProvider
     } = config || {};
 
     this._eventBus = eventBus;
@@ -53,6 +54,7 @@ export default class BpmnPropertiesPanelRenderer {
     this._feelPopupContainer = feelPopupContainer;
     this._getFeelPopupLinks = getFeelPopupLinks;
     this._feelLanguageContext = feelLanguageContext;
+    this._headerProvider = headerProvider;
 
     this._container = domify(
       '<div style="height: 100%" tabindex="-1" class="bio-properties-panel-container"></div>'
@@ -270,6 +272,19 @@ export default class BpmnPropertiesPanelRenderer {
   }
 
   /**
+   * Set a custom header provider for the properties panel.
+   *
+   * Accepts a provider object or a factory receiving `translate`.
+   *
+   * @param {Object|Function} headerProvider
+   */
+  setHeaderProvider(headerProvider) {
+    this._headerProvider = headerProvider;
+
+    this._rerender();
+  }
+
+  /**
    * Resolve the id of the entry that edits the given moddle property path,
    * asking registered providers in reverse render order (the provider whose
    * groups render last answers first). Providers not implementing
@@ -380,7 +395,8 @@ export default class BpmnPropertiesPanelRenderer {
       feelPopupContainer: this._feelPopupContainer,
       getFeelPopupLinks: this._getFeelPopupLinks,
       feelLanguageContext: this._feelLanguageContext,
-      headerParent: this._separateHeader ? this._headerContainer : null
+      headerParent: this._separateHeader ? this._headerContainer : null,
+      headerProvider: this._headerProvider
     };
   }
 

@@ -66,6 +66,81 @@ describe('<BpmnPropertiesPanel>', function() {
   });
 
 
+  describe('custom header provider', function() {
+
+    it('should render custom header provider', function() {
+
+      // given
+      const headerProvider = {
+        getElementLabel: () => 'custom label',
+        getTypeLabel: () => 'custom type',
+        getElementIcon: () => () => <div class="custom-icon">icon</div>,
+        getDocumentationRef: () => null
+      };
+
+      // when
+      const result = createBpmnPropertiesPanel({ container, headerProvider });
+
+      // then
+      const labelNode = domQuery('.bio-properties-panel-header-label', result.container);
+      const typeNode = domQuery('.bio-properties-panel-header-type', result.container);
+      const iconNode = domQuery('.custom-icon', result.container);
+
+      expect(labelNode.textContent).to.equal('custom label');
+      expect(typeNode.textContent).to.equal('custom type');
+      expect(iconNode).to.exist;
+    });
+
+
+    it('should accept header provider factory', function() {
+
+      // given
+      const headerProvider = (translate) => ({
+        getElementLabel: () => 'factory label',
+        getTypeLabel: () => translate('factory type'),
+        getElementIcon: () => null,
+        getDocumentationRef: () => null
+      });
+
+      // when
+      const result = createBpmnPropertiesPanel({ container, headerProvider });
+
+      // then
+      const labelNode = domQuery('.bio-properties-panel-header-label', result.container);
+
+      expect(labelNode.textContent).to.equal('factory label');
+    });
+
+
+    it('should merge custom header provider over default', function() {
+
+      // given
+      const headerProvider = {
+        getTypeLabel: () => 'overridden type'
+      };
+
+      const element = {
+        id: 'task',
+        type: 'bpmn:Task',
+        businessObject: {
+          get: noop
+        }
+      };
+
+      // when
+      const result = createBpmnPropertiesPanel({ container, element, headerProvider });
+
+      // then
+      const typeNode = domQuery('.bio-properties-panel-header-type', result.container);
+      const iconNode = domQuery('.bio-properties-panel-header-icon svg', result.container);
+
+      expect(typeNode.textContent).to.equal('overridden type');
+      expect(iconNode).to.exist;
+    });
+
+  });
+
+
   it('should render provided groups', function() {
 
     // given
@@ -222,6 +297,7 @@ function createBpmnPropertiesPanel(options = {}) {
     descriptionLoaded,
     tooltipConfig,
     tooltipLoaded,
+    headerProvider,
     container
   } = options;
 
@@ -237,6 +313,7 @@ function createBpmnPropertiesPanel(options = {}) {
       descriptionLoaded={ descriptionLoaded }
       tooltipConfig={ tooltipConfig }
       tooltipLoaded={ tooltipLoaded }
+      headerProvider={ headerProvider }
     />,
     {
       container

@@ -111,6 +111,32 @@ const modeler = new BpmnModeler({
 });
 ```
 
+### Custom Header Provider
+
+By default, the panel header (icon, element type and label) is rendered by the built-in `PanelHeaderProvider`. You can customize it via the `propertiesPanel.headerProvider` option. It accepts either a provider object or a factory receiving `translate`, and is merged over the default provider, so you only need to override the parts you care about:
+
+```javascript
+const modeler = new BpmnModeler({
+  container: '#canvas',
+  propertiesPanel: {
+    parent: '#properties',
+    headerProvider: {
+      // return a custom component to replace the header icon
+      getElementIcon: (element) => () => <CustomIcon />,
+
+      // customize the displayed element type
+      getTypeLabel: (element) => 'My custom type'
+    }
+  },
+  additionalModules: [
+    BpmnPropertiesPanelModule,
+    BpmnPropertiesProviderModule
+  ]
+});
+```
+
+The provider may implement `getElementIcon`, `getTypeLabel`, `getElementLabel` and `getDocumentationRef`, mirroring the `HeaderProvider` contract of `@bpmn-io/properties-panel`.
+
 ### API
 
 #### `BpmnPropertiesPanelRenderer#attachTo(container: HTMLElement, headerContainer?: HTMLElement) => void`
@@ -134,6 +160,18 @@ Detach the properties panel from its parent node.
 const propertiesPanel = modeler.get('propertiesPanel');
 
 propertiesPanel.detach();
+```
+
+#### `BpmnPropertiesPanelRenderer#setHeaderProvider(headerProvider: Object|Function) => void`
+
+Set a custom header provider dynamically. Accepts a provider object or a factory receiving `translate`.
+
+```javascript
+const propertiesPanel = modeler.get('propertiesPanel');
+
+propertiesPanel.setHeaderProvider({
+  getTypeLabel: (element) => 'My custom type'
+});
 ```
 
 #### `BpmnPropertiesPanelRenderer#registerProvider(priority: Number, provider: PropertiesProvider) => void`

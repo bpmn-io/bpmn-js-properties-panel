@@ -37,6 +37,7 @@ const DEFAULT_FEEL_LANGUAGE_CONTEXT = {
  * @param {Function} props.getFeelPopupLinks
  * @param {Object} props.feelLanguageContext
  * @param {HTMLElement} [props.headerParent]
+ * @param {Object|Function} [props.headerProvider] custom header provider or factory receiving `translate`
  */
 export default function BpmnPropertiesPanel(props) {
   const {
@@ -49,7 +50,8 @@ export default function BpmnPropertiesPanel(props) {
     feelPopupContainer,
     getFeelPopupLinks,
     feelLanguageContext,
-    headerParent
+    headerParent,
+    headerProvider: customHeaderProvider
   } = props;
 
   const eventBus = injector.get('eventBus');
@@ -104,7 +106,26 @@ export default function BpmnPropertiesPanel(props) {
   const separateHeader = !!headerParent;
   const renderSeparateHeader = separateHeader && selectedElement && !isArray(selectedElement);
 
-  const headerProvider = PanelHeaderProvider(translate);
+  const headerProvider = useMemo(() => {
+    const defaultHeaderProvider = PanelHeaderProvider(translate);
+
+    if (!customHeaderProvider) {
+      return defaultHeaderProvider;
+    }
+
+    const safeTranslate = typeof translate === 'function'
+      ? translate
+      : (text) => text;
+
+    const provider = typeof customHeaderProvider === 'function'
+      ? customHeaderProvider(safeTranslate)
+      : customHeaderProvider;
+
+    return {
+      ...defaultHeaderProvider,
+      ...provider
+    };
+  }, [ customHeaderProvider, translate ]);
   const mergedFeelLanguageContext = useMemo(() => ({
     ...DEFAULT_FEEL_LANGUAGE_CONTEXT,
     ...feelLanguageContext
