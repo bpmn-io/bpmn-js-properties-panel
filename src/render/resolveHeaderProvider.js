@@ -1,4 +1,8 @@
-import PanelHeaderProvider from './PanelHeaderProvider';
+import {
+  PanelHeaderProvider
+} from './PanelHeaderProvider';
+
+{ /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
 
 const HEADER_PROVIDER_METHODS = [
   'getDocumentationRef',
