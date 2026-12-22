@@ -173,6 +173,32 @@ const entryId = propertiesPanel.getEntryId(element, [
 // 'ServiceTask_1-input-1-source'
 ```
 
+### Custom panel header provider
+
+Provide a custom panel header provider via `config.propertiesPanel.headerProvider` to customize how the selected element is presented in the panel header. The provider may be an object implementing a subset of the header provider methods (`getDocumentationRef`, `getElementLabel`, `getElementIcon`, `getTypeLabel`), or a factory that receives the `translate` function and returns such an object. Methods that are not implemented fall back to the default header provider.
+
+```javascript
+const modeler = new BpmnModeler({
+  container: '#canvas',
+  propertiesPanel: {
+    parent: '#properties',
+
+    // object, overriding a single method
+    headerProvider: {
+      getElementLabel: (element) => '...custom label...'
+    }
+
+    // or factory, with access to `translate`
+    // headerProvider: (translate) => ({
+    //   getTypeLabel: (element) => translate('...custom type...')
+    // })
+  },
+  additionalModules: [
+    BpmnPropertiesPanelModule
+  ]
+});
+```
+
 ## Additional Resources
 
 * [Issue tracker](https://github.com/bpmn-io/bpmn-js-properties-panel)
