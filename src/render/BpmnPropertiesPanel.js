@@ -16,7 +16,7 @@ import {
   BpmnPropertiesPanelContext
 } from '../context';
 
-import { PanelHeaderProvider } from './PanelHeaderProvider';
+import resolveHeaderProvider from './resolveHeaderProvider';
 import { PanelPlaceholderProvider } from './PanelPlaceholderProvider';
 
 { /* Required to break up imports, see https://github.com/babel/babel/issues/15156 */ }
@@ -37,6 +37,8 @@ const DEFAULT_FEEL_LANGUAGE_CONTEXT = {
  * @param {Function} props.getFeelPopupLinks
  * @param {Object} props.feelLanguageContext
  * @param {HTMLElement} [props.headerParent]
+ * @param {Object|Function} [props.headerProvider] custom panel header
+ * provider (object or factory), see `resolveHeaderProvider`
  */
 export default function BpmnPropertiesPanel(props) {
   const {
@@ -49,7 +51,8 @@ export default function BpmnPropertiesPanel(props) {
     feelPopupContainer,
     getFeelPopupLinks,
     feelLanguageContext,
-    headerParent
+    headerParent,
+    headerProvider: headerProviderConfig
   } = props;
 
   const eventBus = injector.get('eventBus');
@@ -104,7 +107,7 @@ export default function BpmnPropertiesPanel(props) {
   const separateHeader = !!headerParent;
   const renderSeparateHeader = separateHeader && selectedElement && !isArray(selectedElement);
 
-  const headerProvider = PanelHeaderProvider(translate);
+  const headerProvider = resolveHeaderProvider(headerProviderConfig, translate);
   const mergedFeelLanguageContext = useMemo(() => ({
     ...DEFAULT_FEEL_LANGUAGE_CONTEXT,
     ...feelLanguageContext
