@@ -6,6 +6,7 @@ All notable changes to [bpmn-js-properties-panel](https://github.com/bpmn-io/bpm
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FIX`: do not break the properties panel if `documentation` is not a list ([#1226](https://github.com/bpmn-io/bpmn-js-properties-panel/issues/1226))
 * `FIX`: show template icon of the referenced process for participants
 
 ## 5.65.4
