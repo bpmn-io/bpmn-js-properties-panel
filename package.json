@@ -99,7 +99,7 @@
     "npm-run-all2": "^9.1.0",
     "react-svg-loader": "^3.0.3",
     "rimraf": "^6.1.4",
-    "rollup": "^4.69.3",
+    "rollup": "^5.0.0",
     "rollup-plugin-react-svg": "^3.0.3",
     "sinon": "^22.1.0",
     "sinon-chai": "^4.0.0",
