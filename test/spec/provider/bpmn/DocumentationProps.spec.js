@@ -70,6 +70,30 @@ describe('provider/bpmn - DocumentationProps', function() {
     }));
 
 
+    it('should handle a documentation value that is not a list', inject(
+      async function(elementRegistry, modeling, selection) {
+
+        // given
+        const task = elementRegistry.get('Task_1');
+
+        modeling.updateProperties(task, { documentation: 'some text' });
+
+        await act(() => {
+          selection.select(task);
+        });
+
+        const documentationInput = domQuery('textarea[name=documentation]', container);
+
+        // when
+        changeInput(documentationInput, 'foo');
+
+        // then
+        expect(documentationInput.value).to.eql('foo');
+        expect(getDocumentation(task).map(d => d.get('text'))).to.eql([ 'foo' ]);
+      }
+    ));
+
+
     it('should update', inject(async function(elementRegistry, selection) {
 
       // given

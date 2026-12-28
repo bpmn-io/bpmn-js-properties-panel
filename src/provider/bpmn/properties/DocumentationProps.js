@@ -107,6 +107,20 @@ function hasProcessRef(element) {
   return is(element, 'bpmn:Participant') && element.businessObject.get('processRef');
 }
 
+/**
+ * Returns the documentation list, or an empty list if something else was set,
+ * e.g. a string set through `modeling#updateProperties`.
+ *
+ * @param {ModdleElement} businessObject
+ *
+ * @returns {ModdleElement[]}
+ */
+function getDocumentationList(businessObject) {
+  const docs = businessObject && businessObject.get('documentation');
+
+  return Array.isArray(docs) ? docs : [];
+}
+
 function findDocumentation(docs) {
   return docs.find(function(d) {
     return (d.textFormat || DOCUMENTATION_TEXT_FORMAT) === DOCUMENTATION_TEXT_FORMAT;
@@ -122,9 +136,7 @@ function findDocumentation(docs) {
  */
 function getDocumentation(businessObject) {
   return function() {
-    const documentation = findDocumentation(
-      businessObject && businessObject.get('documentation')
-    );
+    const documentation = findDocumentation(getDocumentationList(businessObject));
 
     return documentation && documentation.text;
   };
@@ -138,9 +150,7 @@ function getDocumentation(businessObject) {
 function setDocumentation(element, businessObject, bpmnFactory, commandStack) {
   return function(value) {
 
-    let documentation = findDocumentation(
-      businessObject && businessObject.get('documentation')
-    );
+    let documentation = findDocumentation(getDocumentationList(businessObject));
 
     // (1) update or removing existing documentation
     if (documentation) {
@@ -158,7 +168,7 @@ function setDocumentation(element, businessObject, bpmnFactory, commandStack) {
           element,
           moddleElement: businessObject,
           properties: {
-            documentation: without(businessObject.get('documentation'), documentation)
+            documentation: without(getDocumentationList(businessObject), documentation)
           }
         });
       }
@@ -174,7 +184,7 @@ function setDocumentation(element, businessObject, bpmnFactory, commandStack) {
         element,
         moddleElement: businessObject,
         properties: {
-          documentation: [ ...businessObject.get('documentation'), documentation ]
+          documentation: [ ...getDocumentationList(businessObject), documentation ]
         }
       });
     }
